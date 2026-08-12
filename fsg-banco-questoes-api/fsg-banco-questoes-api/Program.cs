@@ -124,11 +124,12 @@ app.UseAuthorization();
 // Mapear controllers
 app.MapControllers();
 
-// Criar banco de dados se não existir
+// Criar banco de dados se não existir e popular com dados de exemplo
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<BancoQuestoesContext>();
     context.Database.EnsureCreated();
+    DbSeeder.Seed(context);
 }
 
 app.Run();
