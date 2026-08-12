@@ -4,7 +4,7 @@
 
 const container = document.getElementById("listaQuestoes");
 
-fetch("http://localhost:5000/api/questoes", {
+fetch(`${API_BASE}/questoes`, {
     method: "GET"
 })
     .then(response => response.json())
@@ -40,7 +40,7 @@ function excluirQuestao(idQuestao) {
     if (!idQuestao) return;
 
     if (confirm("Deseja excluir essa questão?")) {
-        fetch(`http://localhost:5000/api/questoes/${idQuestao}`, {
+        authFetch(`${API_BASE}/questoes/${idQuestao}`, {
             method: "DELETE"
         }).then(() => window.location.href = "Questoes.html");
     }
