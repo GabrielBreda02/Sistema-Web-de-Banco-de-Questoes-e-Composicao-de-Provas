@@ -13,7 +13,7 @@ const assuntosInput = document.getElementById("assuntos");
 const alternativasContainer = document.getElementById("alternativa");
 
 if (id) {
-    fetch(`http://localhost:5000/api/questoes/${id}`)
+    fetch(`${API_BASE}/questoes/${id}`)
         .then(res => res.json())
         .then(questao => {
             tituloInput.value = questao.titulo;
@@ -82,10 +82,10 @@ function salvarQuestao() {
     const dados = obterDadosQuestao();
     const metodo = id ? "PUT" : "POST";
     const url = id
-        ? `http://localhost:5000/api/questoes/${id}`
-        : `http://localhost:5000/api/questoes`;
-    console.log(JSON.stringify(dados))
-    fetch(url, {
+        ? `${API_BASE}/questoes/${id}`
+        : `${API_BASE}/questoes`;
+
+    authFetch(url, {
         method: metodo,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dados)
@@ -105,7 +105,7 @@ function excluirQuestao() {
     if (!id) return;
 
     if (confirm("Deseja excluir essa questão?")) {
-        fetch(`http://localhost:5000/api/questoes/${id}`, {
+        authFetch(`${API_BASE}/questoes/${id}`, {
             method: "DELETE"
         }).then(() => window.location.href = "questoes.html");
     }

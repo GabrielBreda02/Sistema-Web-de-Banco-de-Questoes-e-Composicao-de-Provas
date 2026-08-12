@@ -11,7 +11,7 @@ const listaSelecionadas = document.getElementById("tabelaSelecionadas");
 let questoesSelecionadas = [];
 
 if (id) {
-    fetch(`http://localhost:5000/api/Provas/${id}`)
+    fetch(`${API_BASE}/Provas/${id}`)
         .then(res => res.json())
         .then(prova => {
             tituloInput.value = prova.titulo;
@@ -24,7 +24,7 @@ if (id) {
 function buscarQuestoes() {
     const disciplina = filtroDisciplinaInput.value;
     const assunto = filtroAssuntoInput.value;
-    fetch(`http://localhost:5000/api/questoes?disciplina=${disciplina}&assunto=${assunto}`, {
+    fetch(`${API_BASE}/questoes?disciplina=${disciplina}&assunto=${assunto}`, {
         method: "GET"
     })
         .then(res => res.json())
@@ -67,7 +67,7 @@ function carregarQuestoesSelecionadas() {
     listaSelecionadas.innerHTML = "";
 
     questoesSelecionadas.forEach(idQuestao => {
-        fetch(`http://localhost:5000/api/questoes/${idQuestao}`)
+        fetch(`${API_BASE}/questoes/${idQuestao}`)
             .then(res => res.json())
             .then(questao => {
                 const div = document.createElement("div");
@@ -98,11 +98,10 @@ function salvarProva() {
 
     const metodo = id ? "PUT" : "POST";
     const url = id
-        ? `http://localhost:5000/api/Provas/${id}`
-        : `http://localhost:5000/api/Provas`;
-    console.log(JSON.stringify(dados))
+        ? `${API_BASE}/Provas/${id}`
+        : `${API_BASE}/Provas`;
 
-    fetch(url, {
+    authFetch(url, {
         method: metodo,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dados)
@@ -125,7 +124,7 @@ function excluirProva() {
     if (!id) return;
 
     if (confirm("Deseja excluir essa prova?")) {
-        fetch(`http://localhost:5000/api/Provas/${id}`, {
+        authFetch(`${API_BASE}/Provas/${id}`, {
             method: "DELETE"
         }).then(() => window.location.href = "provas.html");
     }
