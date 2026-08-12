@@ -1,6 +1,6 @@
 const container = document.getElementById("tabelaProvas");
 
-fetch("http://localhost:5000/api/Provas")
+fetch(`${API_BASE}/Provas`)
     .then(response => response.json())
     .then(provas => {
         container.innerHTML = "";
@@ -34,7 +34,7 @@ function excluirProva(id) {
     if (!id) return;
 
     if (confirm("Deseja excluir essa prova?")) {
-        fetch(`http://localhost:5000/api/Provas/${id}`, {
+        authFetch(`${API_BASE}/Provas/${id}`, {
             method: "DELETE"
         }).then(() => window.location.href = "Provas.html");
     }
